@@ -139,7 +139,18 @@ Le formulaire ne connaît que l'interface `InterestStorage` (`src/lib/storage/ty
 - **Formspree** (déjà prêt) : `VITE_STORAGE_PROVIDER=formspree` et `VITE_FORMSPREE_ID=votre_id`. Pensez à ajuster la politique de confidentialité, car l'hébergement est aux États-Unis, et l'en-tête CSP dans `netlify.toml`.
 - **Autre solution** (Odoo, API maison…) : créez `src/lib/storage/monfournisseur.ts`, qui exporte un objet `{ name, submit, submitSurvey, submitContact }`, ajoutez un `case` dans `src/lib/storage/index.ts`, et ajoutez son domaine au `connect-src` de `netlify.toml`.
 
-## 6. Exporter les inscrits et les réponses
+## 6. Statistiques et graphiques
+
+Le fichier `supabase/statistiques.sql` (à exécuter après `schema.sql`) ajoute :
+- **une colonne par question** dans `survey_responses` (`metier`, `secteur`, `anciennete`, `priorites`, `freins`…), remplie automatiquement à partir de la colonne `answers` ;
+- la table **`libelles`**, qui traduit les codes enregistrés (`moins-2`) en libellés du site (« Moins de 2 ans ») ;
+- les vues **`stats_inscriptions`** et **`stats_questionnaire`** : pour chaque question, chaque réponse avec son nombre et son pourcentage.
+
+**Graphiques :** dans Supabase, ouvrez **SQL Editor → notebook « Statistiques arnica »** puis cliquez sur **Run all**. Chaque question y a son graphique en barres (% de chaque réponse).
+
+**Après une modification des questions dans `content.ts` :** lancez `node scripts/generate-libelles.mjs` et exécutez le SQL obtenu dans le SQL Editor pour mettre à jour les libellés. Pour une **nouvelle question** du questionnaire, il faut aussi ajouter sa colonne et sa ligne dans les vues (`supabase/statistiques.sql`).
+
+## 6 bis. Exporter les inscrits et les réponses
 
 - **CSV complet** : Supabase → **Table Editor** → `interest_signups` → bouton **Export → Export table as CSV**. Le fichier s'ouvre dans Excel ou LibreOffice.
 - **Statistiques anonymes** pour démarcher les partenaires : **SQL Editor**, puis
