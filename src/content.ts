@@ -813,5 +813,12 @@ export const interestGauge = {
   of: 'sur',
   goalText:
     'Notre objectif : 300 personnes intéressées pour lancer le développement de la vraie plateforme arnica.',
-  reached: 'Objectif atteint, merci ! Le développement de la plateforme peut commencer.',
+  reached:
+    'Objectif atteint ! Grâce à vous, le développement de la vraie plateforme arnica peut commencer. Merci !',
+  /** Au-delà de l'objectif : une nouvelle fleur pousse toutes les `step` personnes */
+  step: 50,
+  flowers: (n: number) => `${n} fleurs dans notre jardin`,
+  nextFlower: (n: number | string) => `Prochaine fleur à ${n}`,
+  nextFlowerLabel: 'Personnes intéressées avant la prochaine fleur',
+  gardenFull: 'Le jardin est en pleine floraison, merci !',
 };
