@@ -29,6 +29,19 @@ export function createSupabaseStorage(
   // les nouvelles clés « sb_publishable_… » se passent uniquement dans `apikey`.
   if (!key.startsWith('sb_')) headers.Authorization = `Bearer ${key}`;
 
+  /** Nombre d'inscrit·es via la fonction SQL public.nombre_interesses() (aucune donnée personnelle). */
+  async function count(): Promise<number | null> {
+    try {
+      const { Prefer: _omit, ...readHeaders } = headers; // pas de « return=minimal » : on veut la réponse
+      const res = await fetch(base + 'rpc/nombre_interesses', { method: 'POST', headers: readHeaders, body: '{}' });
+      if (!res.ok) return null;
+      const n = await res.json();
+      return typeof n === 'number' ? n : null;
+    } catch {
+      return null;
+    }
+  }
+
   async function insert(table: string, row: Record<string, unknown>, okStatuses: number[] = []) {
     const res = await fetch(base + encodeURIComponent(table), {
       method: 'POST',
@@ -65,6 +78,7 @@ export function createSupabaseStorage(
         { email: d.email, consent: d.consent, consent_text: d.consentText, source: d.source },
         [409],
       ),
+    getInterestCount: count,
     submitPartner: (d: PartnerSubmission) =>
       insert(tables.partners, {
         business_name: d.businessName,

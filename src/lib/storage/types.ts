@@ -56,6 +56,8 @@ export interface InterestStorage {
   submitContact(data: ContactSubmission): Promise<void>;
   /** Formulaire des commerces et entreprises. */
   submitPartner(data: PartnerSubmission): Promise<void>;
+  /** Nombre total de personnes intéressées (jauge). Résout null si indisponible. */
+  getInterestCount(): Promise<number | null>;
 }
 
 export class StorageError extends Error {}

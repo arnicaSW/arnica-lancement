@@ -4,6 +4,7 @@ import { useContext, useEffect, useId, useRef, useState, type FormEvent, type Re
 import { categories, form, survey } from '../content';
 import { storage } from '../lib/storage';
 import { LegalContext } from './legal/LegalDialog';
+import InterestGauge from './InterestGauge';
 import { Reassurance, Reveal } from './ui';
 
 type Fields = {
@@ -49,6 +50,15 @@ export default function InterestForm() {
   const [values, setValues] = useState<Fields>(initial);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  // Nombre de personnes intéressées (jauge) : lu au chargement, +1 après une inscription
+  const [interestCount, setInterestCount] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    storage.getInterestCount().then((n) => alive && setInterestCount(n));
+    return () => {
+      alive = false;
+    };
+  }, []);
   const startedAt = useRef(Date.now());
   const openLegal = useContext(LegalContext);
 
@@ -94,6 +104,7 @@ export default function InterestForm() {
         source: 'landing-prelancement',
       });
       setStatus('success');
+      setInterestCount((n) => (n === null ? n : n + 1));
     } catch (err) {
       if (import.meta.env.DEV) console.error(err);
       setStatus('error');
@@ -118,6 +129,7 @@ export default function InterestForm() {
           <div className="mt-6">
             <Reassurance />
           </div>
+          {interestCount !== null && <InterestGauge count={interestCount} />}
         </Reveal>
 
         <Reveal>

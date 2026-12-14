@@ -48,6 +48,7 @@ Autres commandes :
 Autres fichiers utiles :
 - **Partenaires de la carte** (nom, promotion, adresse, lien Google Maps) : `src/data/demoOffers.ts`, voir la partie 4.
 - **Pousses de la carte** (une forme par catégorie, qui grandit et fleurit au clic) : `src/lib/plants.ts` pour les dessins, classes `.rs-plant` de `src/index.css` pour l'animation.
+- **Jauge des personnes intéressées** (à gauche du formulaire) : export `interestGauge` de `src/content.ts` (objectif, textes). Le nombre vient de la fonction SQL `nombre_interesses()` (voir `supabase/schema.sql`), qui ne renvoie qu'un total.
 - **Page commerces** : exports `partnerInvite` (encart de l'accueil) et `partnerPage` (page, formulaire, FAQ) de `src/content.ts`.
 - **Questions du questionnaire** : export `survey` en bas de `src/content.ts`. Vous pouvez ajouter, retirer ou reformuler des questions et des options sans toucher à la base de données.
 - **Mention « nom et design provisoires »** : `site.provisionalNotice` dans `src/content.ts`

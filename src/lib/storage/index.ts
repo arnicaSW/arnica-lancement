@@ -12,7 +12,7 @@ export type { ContactSubmission, InterestStorage, InterestSubmission, PartnerSub
 function misconfigured(reason: string): InterestStorage {
   if (import.meta.env.DEV) console.warn(`[arnica] Stockage mal configuré : ${reason}`);
   const fail = () => Promise.reject(new StorageError(reason));
-  return { name: 'misconfigured', submit: fail, submitSurvey: fail, submitContact: fail, submitPartner: fail };
+  return { name: 'misconfigured', submit: fail, submitSurvey: fail, submitContact: fail, submitPartner: fail, getInterestCount: async () => null };
 }
 
 function resolveStorage(): InterestStorage {

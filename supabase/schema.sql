@@ -139,3 +139,23 @@ grant insert (business_name, category, location, contact_name, role, email, phon
 drop policy if exists "Demande commerce publique (insert uniquement)" on public.partner_leads;
 create policy "Demande commerce publique (insert uniquement)"
   on public.partner_leads for insert to anon with check (consent = true);
+
+
+-- ════════════════════════════════════════════════════════════════
+--  Jauge du site : nombre de personnes intéressées
+--  Lisible par le site public, ne renvoie qu'un nombre (aucune donnée personnelle).
+-- ════════════════════════════════════════════════════════════════
+create or replace function public.nombre_interesses()
+returns integer
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select count(*)::integer from public.interest_signups;
+$$;
+
+comment on function public.nombre_interesses() is 'Nombre total d’inscrit·es « Je suis intéressé·e » (jauge du site)';
+
+revoke all on function public.nombre_interesses() from public;
+grant execute on function public.nombre_interesses() to anon, authenticated;

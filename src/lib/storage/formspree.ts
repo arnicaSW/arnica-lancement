@@ -26,5 +26,7 @@ export function createFormspreeStorage(formId: string): InterestStorage {
     submitSurvey: (a: SurveyAnswers) => post({ type: 'questionnaire', ...flatten(a) }),
     submitContact: (d: ContactSubmission) => post({ type: 'contact', ...d }),
     submitPartner: (d: PartnerSubmission) => post({ type: 'commerce', ...d }),
+    // Formspree ne permet pas de lire le nombre d'envois : pas de jauge
+    getInterestCount: async () => null,
   };
 }

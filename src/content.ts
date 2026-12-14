@@ -802,3 +802,16 @@ export const partnerPage = {
   ],
   faqTitle: 'Questions fréquentes des commerces',
 };
+
+/* ── Jauge des personnes intéressées (à gauche du formulaire) ── */
+export const interestGauge = {
+  /** Objectif à atteindre pour lancer le développement de la vraie plateforme */
+  goal: 300,
+  count: (n: number) =>
+    n === 0 ? 'Soyez la première personne intéressée !' : n === 1 ? 'personne intéressée' : 'personnes intéressées',
+  progressLabel: 'Personnes intéressées par rapport à l’objectif',
+  of: 'sur',
+  goalText:
+    'Notre objectif : 300 personnes intéressées pour lancer le développement de la vraie plateforme arnica.',
+  reached: 'Objectif atteint, merci ! Le développement de la plateforme peut commencer.',
+};

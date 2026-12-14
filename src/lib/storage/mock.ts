@@ -12,4 +12,6 @@ export const mockStorage: InterestStorage = {
   submitSurvey: fake('questionnaire'),
   submitContact: fake('contact'),
   submitPartner: fake('demande commerce'),
+  // Mode test : aucune inscription réelle, la jauge part de zéro
+  getInterestCount: async () => 0,
 };
